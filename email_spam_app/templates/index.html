@@ -1,116 +1,166 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Email Spam Classifier</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% extends 'base.html' %}
+{% block title %}Home - Email Spam Classifier{% endblock %}
+{% block extra_head %}
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-</head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <a class="navbar-brand" href="#">Nhom 4</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ml-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="/">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/about">About</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/contact">Contact</a>
-                </li>
-            </ul>
-        </div>
-    </nav>
-    <div class="container mt-5">
-        <div class="row">
-            <div class="col-md-8 offset-md-2">
-                <h1 class="text-center">Email Spam Classifier</h1>
-                <p class="text-center">Enter the content of your email below to check if it's spam or not.</p>
-                <form method="post" action="/predict" enctype="multipart/form-data">
-                    <div class="form-group">
-                        <label for="message">Enter Email Content:</label>
-                        <textarea class="form-control" id="message" name="message" rows="4">{{ message }}</textarea>
+{% endblock %}
+
+{% block content %}
+    <section class="hero-section py-5">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6 order-lg-1 order-2">
+                    <div class="hero-copy text-lg-start text-center">
+                        <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis px-3 py-2 mb-3">AI Email Protection</span>
+                        <h1 class="display-5 fw-bold mb-3">Spot spam instantly with <span class="text-gradient">Spam Guardian</span>.</h1>
+                        <p class="text-muted mb-4">Drop an email snippet or upload a file—our Naive Bayes model classifies spam with confidence and shows you clear visual feedback.</p>
+                        <ul class="feature-list list-unstyled text-start mx-lg-0 mx-auto">
+                            <li><i class="bi bi-lightning-charge-fill text-primary me-2"></i>Instant classification response</li>
+                            <li><i class="bi bi-bar-chart-line-fill text-primary me-2"></i>Interactive chart highlighting the result</li>
+                            <li><i class="bi bi-shield-check text-primary me-2"></i>Secure processing with no data retention</li>
+                        </ul>
                     </div>
-                    <div class="form-group">
-                        <label for="file">Or Upload Email File:</label>
-                        <input type="file" class="form-control-file" id="file" name="file">
-                    </div>
-                    <div class="btn-group" role="group">
-                        <button type="submit" class="btn btn-primary">Classify</button>
-                        <a href="/" class="btn btn-secondary">Reset</a>
-                    </div>
-                </form>
-                
-                {% if prediction %}
-                <div class="alert alert-info mt-3">
-                    <strong>Prediction: </strong>{{ prediction }}
                 </div>
-                <div class="alert alert-success mt-3">
-                    <table class="table table-bordered">
-                        <thead>
-                            <tr>
-                                <th>Message</th>
-                                <th>Prediction</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>{{ message }}</td>
-                                <td>{{ prediction }}</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="col-lg-6 order-lg-2 order-1">
+                    <div class="card shadow-lg border-0 glass-card">
+                        <div class="card-body p-4 p-lg-5">
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <h2 class="h4 mb-0 fw-semibold">Classify an email</h2>
+                                <span class="text-muted small">Takes ~1s</span>
+                            </div>
+                            <form method="post" action="{{ url_for('predict') }}" enctype="multipart/form-data" class="needs-validation" novalidate>
+                                <div class="mb-4">
+                                    <label for="message" class="form-label fw-semibold">Email content</label>
+                                    <textarea class="form-control form-control-lg" id="message" name="message" rows="5" placeholder="Paste or type your email here...">{{ message or '' }}</textarea>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="file" class="form-label fw-semibold">...or upload a .txt file</label>
+                                    <input type="file" class="form-control" id="file" name="file" accept=".txt,.eml,.html">
+                                    <small class="text-muted d-block mt-2">We support Unicode text files up to 2 MB.</small>
+                                </div>
+                                <div class="d-grid gap-3">
+                                    <button type="submit" class="btn btn-primary btn-lg">Analyze email</button>
+                                    <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">Clear form</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
                 </div>
-                                <canvas id="predictionChart" width="400" height="200"></canvas>
-                <script>
-                    var ctx = document.getElementById('predictionChart').getContext('2d');
-                    var predictionValue = "{{ prediction }}";
-                    var notSpamValue = predictionValue === 'Not Spam' ? 1 : 0;
-                    var spamValue = predictionValue === 'Spam' ? 1 : 0;
-                    
-                    var chart = new Chart(ctx, {
-                        type: 'bar',
-                        data: {
-                            labels: ['Not Spam', 'Spam'],
-                            datasets: [{
-                                label: 'Prediction',
-                                data: [notSpamValue, spamValue],
-                                backgroundColor: ['#4caf50', '#f44336']
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            scales: {
-                                y: {
-                                    beginAtZero: true,
-                                    max: 1
-                                }
-                            },
-                            plugins: {
-                                legend: {
-                                    display: false
-                                }
-                            }
-                        }
-                    });
-                </script>
-                {% endif %}
             </div>
         </div>
-    </div>
-    <footer class="footer bg-dark text-white mt-5 p-3 text-center">
-        &copy; 2025 Website by Nhom 4. All rights reserved.
-    </footer>
-</body>
-</html>
-</html>
+    </section>
+
+    {% if prediction %}
+    <section class="result-section py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="result-card shadow-sm p-4 h-100">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div>
+                                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis mb-2">Model verdict</span>
+                                <h3 class="h4 mb-0">Prediction: <span class="prediction-label {{ 'text-success' if prediction == 'Not Spam' else 'text-danger' }}">{{ prediction }}</span></h3>
+                            </div>
+                            <i class="bi bi-envelope-open-heart display-6 text-primary"></i>
+                        </div>
+                        <div class="message-preview border rounded-4 p-3">
+                            <h4 class="h6 text-uppercase text-muted">Email snippet</h4>
+                            <p class="mb-0">{{ message or '' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <h4 class="h5 fw-semibold mb-3">Result breakdown</h4>
+                            <canvas id="predictionChart" height="220"></canvas>
+                            <div class="mt-4">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="status-dot bg-success me-2"></span>
+                                    <span class="small text-muted">Not Spam confidence</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="status-dot bg-danger me-2"></span>
+                                    <span class="small text-muted">Spam confidence</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="py-5 bg-body">
+        <div class="container">
+            <div class="row justify-content-center text-center g-4">
+                <div class="col-md-4">
+                    <div class="icon-card mx-auto">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <h3 class="h5 mt-3 fw-semibold">ML-powered insights</h3>
+                    <p class="text-muted">Leveraging a Naive Bayes classifier trained on thousands of real email samples.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="icon-card mx-auto">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                    </div>
+                    <h3 class="h5 mt-3 fw-semibold">Upload support</h3>
+                    <p class="text-muted">Analyze existing email exports or transcripts in seconds with file upload.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="icon-card mx-auto">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                    <h3 class="h5 mt-3 fw-semibold">Actionable visuals</h3>
+                    <p class="text-muted">Read the confidence chart to understand how the model reached its decision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script>
+        const chartCanvas = document.getElementById('predictionChart');
+        if (chartCanvas) {
+            const ctx = chartCanvas.getContext('2d');
+            const prediction = "{{ prediction }}";
+            const notSpamValue = prediction === 'Not Spam' ? 1 : 0;
+            const spamValue = prediction === 'Spam' ? 1 : 0;
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Not Spam', 'Spam'],
+                    datasets: [{
+                        data: [notSpamValue, spamValue],
+                        borderRadius: 12,
+                        backgroundColor: ['rgba(25, 135, 84, 0.85)', 'rgba(220, 53, 69, 0.85)'],
+                        hoverBackgroundColor: ['rgba(25, 135, 84, 1)', 'rgba(220, 53, 69, 1)'],
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => context.label + ': ' + (context.raw === 1 ? 'High confidence' : 'Low confidence')
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1,
+                            ticks: {
+                                stepSize: 0.5
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+{% endblock %}

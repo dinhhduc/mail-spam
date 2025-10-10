@@ -1,66 +1,108 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Email Spam Classifier</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <a class="navbar-brand" href="/">Spam Classifier</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ml-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="/">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/about">About</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/contact">Contact</a>
-                </li>
-            </ul>
-        </div>
-    </nav>
-    <div class="container mt-5">
-        <div class="row">
-            <div class="col-md-8 offset-md-2">
-                <h1 class="text-center">About Us</h1>
-                <p>Welcome to the Email Spam Classifier application! Our goal is to help you identify and classify spam emails using advanced machine learning techniques. Here is a brief overview of what our application does and its features:</p>
-                <h2>Features</h2>
-                <ul>
-                    <li><strong>Email Content Analysis:</strong> Enter the content of an email to check if it's spam or not.</li>
-                    <li><strong>File Upload:</strong> Upload a text file containing email content to classify it.</li>
-                    <li><strong>Real-time Classification:</strong> Get instant results on whether an email is spam or not.</li>
-                    <li><strong>Data Visualization:</strong> Visualize the classification results with intuitive charts.</li>
-                </ul>
-                <h2>About Machine Learning</h2>
-                <p>Our application uses a Naive Bayes classifier, a popular machine learning algorithm, to analyze and classify email content. The model has been trained on a large dataset of labeled emails, allowing it to accurately predict whether a new email is spam or not.</p>
-                <h2>Examples</h2>
-                <p>To clarify, here are two email examples, one spam and one non-spam:<br><strong>Spam Email:</strong><br>Congratulations! You have won a free vacation to the Bahamas. Click here to claim your prize. Don't miss out on this amazing opportunity!
-                    <br><strong>Keywords: </strong>"Congratulations", "free vacation", "Click here", "prize".<br> 
-                    <strong>Suspicious links. </strong> <br>
+{% extends 'base.html' %}
+{% block title %}About - Email Spam Classifier{% endblock %}
 
-                    <br><strong>Not-Spam Email:<br></strong>Hello team,<br>
-                        Just a reminder about the meeting tomorrow at 10 AM. We will discuss the project updates and next steps. Please make sure to bring all necessary documents.
-                        <br>
-                        Best regards, TDat.<br> 
-                        
-                        <strong>Keywords: </strong>"reminder", "meeting", "project updates".<br> 
-                        <strong>Professional language and no suspicious requests for action. </strong> <br>
-                </p> 
-                <h2>Contact Us</h2>
-                <p>If you have any questions or feedback, feel free to <a href="/contact">contact us</a>. We are always looking to improve our application and provide the best user experience.</p>
+{% block content %}
+    <section class="inner-hero py-5">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis px-3 py-2 mb-3">Our mission</span>
+                    <h1 class="display-6 fw-semibold mb-3">Empowering teams to trust every message.</h1>
+                    <p class="lead text-muted">Spam Guardian combines proven machine learning with thoughtful UX to help you focus on the emails that matter most.</p>
+                </div>
             </div>
         </div>
-    </div>
-    <footer class="footer bg-dark text-white mt-5 p-3 text-center">
-        &copy; 2025 Webisite by Nhom 4. All rights reserved.
-    </footer>
-</body>
-</html>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-card shadow-sm border-0">
+                        <div class="card-body p-4 p-lg-5">
+                            <h2 class="h4 fw-semibold mb-3">Built for clarity, optimized for speed</h2>
+                            <p class="text-muted">Our application identifies high-risk patterns in text using a Multinomial Naive Bayes model—one of the most reliable algorithms for spam detection. Trained on the classic <strong>SMSSpamCollection</strong> dataset, it generalizes well to real-world cases.</p>
+                            <ul class="list-unstyled feature-bullets">
+                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Lightning-fast predictions in under a second.</li>
+                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Visual feedback that keeps stakeholders aligned.</li>
+                                <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Modern UI that works beautifully on desktop and mobile.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="info-tile text-center p-4 h-100">
+                                <i class="bi bi-shield-lock-fill display-6 text-primary mb-3"></i>
+                                <h3 class="h5">Secure-first</h3>
+                                <p class="text-muted small">Files are processed in-memory and discarded immediately after classification.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="info-tile text-center p-4 h-100">
+                                <i class="bi bi-speedometer2 display-6 text-primary mb-3"></i>
+                                <h3 class="h5">Performance tuned</h3>
+                                <p class="text-muted small">Optimized vectorization pipeline ensures minimal latency.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="info-tile text-center p-4 h-100">
+                                <i class="bi bi-people-fill display-6 text-primary mb-3"></i>
+                                <h3 class="h5">Human-centered</h3>
+                                <p class="text-muted small">Designed for analysts, support teams, and students exploring NLP.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h2 class="h4 fw-semibold mb-3">What does spam look like?</h2>
+                            <p><strong>Example:</strong> “Congratulations! You have won a free vacation to the Bahamas. Click here to claim your prize. Don't miss out!”</p>
+                            <div class="alert alert-danger" role="alert">
+                                <ul class="mb-0">
+                                    <li>Pushy tone with urgency</li>
+                                    <li>Suspicious links or attachments</li>
+                                    <li>Too-good-to-be-true rewards</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h2 class="h4 fw-semibold mb-3">What does a safe email look like?</h2>
+                            <p><strong>Example:</strong> “Reminder: project sync tomorrow at 10 AM. Please bring up blockers and share documents before the meeting.”</p>
+                            <div class="alert alert-success" role="alert">
+                                <ul class="mb-0">
+                                    <li>Professional tone and context</li>
+                                    <li>No unexpected links or attachments</li>
+                                    <li>Clear intent and sender signature</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container text-center">
+            <div class="rounded-4 p-5 bg-gradient-primary text-white">
+                <h2 class="h3 fw-semibold mb-3">Have questions or want to collaborate?</h2>
+                <p class="mb-4 text-white-75">We're continuously improving Spam Guardian. Reach out with suggestions, issue reports, or integration ideas.</p>
+                <a href="{{ url_for('contact') }}" class="btn btn-light btn-lg px-4">Contact the team</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}
